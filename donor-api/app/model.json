@@ -1,0 +1,31 @@
+{
+  "name": "RPDLomax",
+  "source": "https://doi.org/10.1371/journal.pone.0311246",
+  "features": [
+    "recency",
+    "frequency",
+    "history"
+  ],
+  "intercept": -1.41,
+  "coefficients": [
+    -1.381,
+    1.422,
+    -0.889
+  ],
+  "lambda": 0.679,
+  "threshold": 0.5,
+  "profiles": [
+    {
+      "mean": 9.506684491978609,
+      "sd": 8.095395635299214
+    },
+    {
+      "mean": 5.514705882352941,
+      "sd": 5.839307123090025
+    },
+    {
+      "mean": 34.282085561497325,
+      "sd": 24.376714368614188
+    }
+  ]
+}
