@@ -1,0 +1,11 @@
+{
+  "name": "RPDLomax",
+  "authors": "Letícia F. M. Reis, Diego C. Nascimento, Paulo H. Ferreira, Francisco Louzada",
+  "year": 2024,
+  "source": "https://doi.org/10.1371/journal.pone.0311246",
+  "source_section": "6.2, Table 10, posterior means and published point-estimate equations",
+  "features": ["recency", "frequency", "history"],
+  "intercept": -1.410,
+  "coefficients": [-1.381, 1.422, -0.889],
+  "lambda": 0.679
+}

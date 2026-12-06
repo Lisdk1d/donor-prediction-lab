@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Донорский профиль · прогноз повторной донации</title>
+<style>
+:root{color-scheme:light;--paper:#f8f6f2;--card:#fffdfa;--ink:#261921;--muted:#665a63;--accent:#8e2340;--rose:#f9e8ed;--berry:#a22c4d;--line:#e7dedf;--slate:#6b627f;--dark:#241921;--good:#356457}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid #b94d70;outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1140px,calc(100% - 48px));margin:auto}
+header{background:var(--dark);color:#fff8fa;border-bottom:4px solid #a83655}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.mark{display:grid;place-items:center;width:35px;height:35px;border:1px solid #d5869e;border-radius:12px;color:#ffb9ce}
+.mark svg{width:17px;height:21px}
+.nav a{color:#f7d9e3;font-size:.88rem}
+.hero{padding:43px 0 31px}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.4rem,5vw,3.85rem);line-height:1.04;letter-spacing:-.045em;margin-bottom:15px}
+.hero p:last-child{margin-bottom:0;color:var(--muted);max-width:680px}
+.layout{display:grid;grid-template-columns:minmax(295px,.86fr) minmax(0,1.25fr);gap:20px;align-items:stretch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:21px;padding:23px 25px;box-shadow:0 8px 30px #33232908}
+h2{font-size:1.32rem;line-height:1.25;margin-bottom:8px}
+h3{font-size:1rem;margin-bottom:7px}
+.sub{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 18px}
+.btn{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:#fffcfa;color:var(--ink);font-size:.83rem;font-weight:650}
+.btn:hover{background:var(--rose);border-color:#e0aebf}
+.btn[aria-pressed="true"]{color:var(--accent);background:var(--rose);border-color:#d998ac}
+.btn.reset{background:transparent;color:var(--muted)}
+label{display:block;font-size:.9rem;font-weight:700;margin-bottom:5px}
+.field{margin-bottom:13px}
+.entry{display:flex;align-items:center;position:relative}
+input{width:100%;border:1px solid #d8ced2;border-radius:10px;background:white;color:var(--ink);padding:8px 56px 8px 12px;min-height:40px}
+input[aria-invalid="true"]{border-color:#ad1f45;background:#fff7f9}
+.unit{position:absolute;right:12px;color:var(--muted);font-size:.82rem;pointer-events:none}
+.hint,.error{font-size:.79rem;margin:4px 0 0;color:var(--muted)}
+.error{color:#9c1739;font-weight:650}
+.alert{background:#fff0f4;color:#861434;border:1px solid #e4aec0;border-radius:8px;padding:8px 10px;font-size:.87rem;margin:0 0 10px}
+.submit{margin-top:3px;width:100%;border:1px solid var(--accent);border-radius:12px;background:var(--accent);color:white;padding:10px 14px;font-weight:700}
+.submit:hover{background:#731a32}
+.example-note{font-size:.82rem;color:var(--muted);margin:9px 0 0}
+.output{display:flex;flex-direction:column;min-height:467px}
+.empty{flex:1;min-height:352px;display:grid;place-items:center;text-align:center;color:var(--muted);border:1px dashed #e1ccd3;border-radius:14px;margin-top:16px;padding:24px}
+.empty strong{color:var(--ink);display:block;margin:8px 0 4px}
+.empty p{margin:0;max-width:26ch;font-size:.91rem}
+.empty svg{width:44px;height:44px;color:var(--berry)}
+.headline{margin-top:13px;border:1px solid #ebcdd6;background:#faedf1;border-radius:13px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.headline p{margin:0;font-size:.8rem;color:var(--muted)}
+.headline strong{font-size:1.2rem;font-weight:750}
+.headline span{color:var(--accent);font-size:1.53rem;font-weight:750;white-space:nowrap}
+.visual{margin-top:14px}
+.prob-label{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.83rem}
+.prob-label strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.track{display:flex;height:12px;border-radius:30px;overflow:hidden;margin:6px 0;background:#eee7ea}
+.yes{background:var(--berry)}.no{background:var(--slate)}
+.legend{display:flex;gap:13px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.78rem}
+.legend i{height:8px;width:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.profile{display:grid;gap:6px}
+.profile-row{display:grid;grid-template-columns:minmax(110px,1fr) 1fr 64px;align-items:center;gap:10px;font-size:.8rem}
+.profile-name{color:var(--muted)}
+.profile-value{text-align:right;font-weight:700;white-space:nowrap}
+.scale{height:7px;border-radius:9px;background:#eee6e9;position:relative}
+.median{position:absolute;width:2px;height:13px;top:-3px;transform:translateX(-50%);background:var(--slate)}
+.user-value{position:absolute;width:10px;height:10px;top:-1.5px;border-radius:50%;transform:translateX(-50%);background:var(--berry);outline:1px solid white}
+.path{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;font-size:.84rem}
+summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.path ol{margin:7px 0 5px;padding-left:20px}
+.path p{color:var(--muted);margin:5px 0 0}
+.about{margin:17px 0 14px}
+.about p,.about table{font-size:.87rem;color:var(--muted)}
+.about p{margin:9px 0}
+.about table{border-collapse:collapse;width:100%;margin:9px 0}
+.about th,.about td{text-align:left;border-bottom:1px solid var(--line);padding:7px 5px}
+.about th{color:var(--ink)}
+@media(max-width:810px){.hero{padding:30px 0 22px}.layout{grid-template-columns:1fr}.output{min-height:auto}.empty{min-height:210px}}
+@media(max-width:480px){.wrap{width:calc(100% - 24px)}.card{padding:17px}.nav{min-height:57px}.profile-row{grid-template-columns:minmax(100px,1fr) .9fr 55px;gap:8px}.about table{font-size:.75rem}.about th,.about td{padding:5px 3px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 20 25" fill="none"><path d="M10 2C8 6 3 11 3 16a7 7 0 1 0 14 0c0-5-5-10-7-14Z" stroke="currentColor" stroke-width="1.6"/><path d="M7 17c0 2 1 3 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>Донорский профиль</div>
+    <a href="#about">О данных и модели</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title">Прогноз повторной донации</h1>
+    <p>Оцените вероятность повторной сдачи крови в марте 2007 года по данным об истории донора.</p>
+  </section>
+
+  <div class="layout">
+    <section class="card">
+      <h2>История донора</h2>
+      <p class="sub">Заполните три поля или выберите готовый пример.</p>
+      <div class="controls" aria-label="Тестовые примеры">
+        <button class="btn" type="button" data-example="0" aria-pressed="false">Пример 1</button>
+        <button class="btn" type="button" data-example="1" aria-pressed="false">Пример 2</button>
+        <button class="btn reset" type="button" id="reset">Очистить</button>
+      </div>
+      <form id="predict-form" novalidate>
+        <div class="field">
+          <label for="recency">С последней донации</label>
+          <div class="entry"><input id="recency" type="text" inputmode="numeric" placeholder="Например, 2" autocomplete="off" aria-describedby="recency-hint recency-error" required><span class="unit">мес.</span></div>
+          <p id="recency-hint" class="hint"></p><p id="recency-error" class="error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="frequency">Всего донаций</label>
+          <div class="entry"><input id="frequency" type="text" inputmode="numeric" placeholder="Например, 12" autocomplete="off" aria-describedby="frequency-hint frequency-error" required><span class="unit">раз</span></div>
+          <p id="frequency-hint" class="hint"></p><p id="frequency-error" class="error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="history">С первой донации</label>
+          <div class="entry"><input id="history" type="text" inputmode="numeric" placeholder="Например, 30" autocomplete="off" aria-describedby="history-hint history-error" required><span class="unit">мес.</span></div>
+          <p id="history-hint" class="hint"></p><p id="history-error" class="error" hidden></p>
+        </div>
+        <p id="form-error" class="alert" role="alert" hidden>Проверьте выделенные поля.</p>
+        <button class="submit" type="submit">Рассчитать прогноз</button>
+        <p id="example-note" class="example-note" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <section class="card output" aria-labelledby="result-title">
+      <h2 id="result-title">Результат модели</h2>
+      <div class="empty" id="empty">
+        <div>
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="7" width="36" height="34" rx="8" stroke="currentColor" stroke-width="1.6"/><path d="M13 26h7l4-9 5 14 3-5h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong>Прогноз появится здесь</strong>
+          <p>Введите данные и нажмите «Рассчитать прогноз».</p>
+        </div>
+      </div>
+      <div id="prediction" hidden>
+        <div class="headline" role="status">
+          <div><p>Прогнозируемый класс</p><strong id="predicted"></strong></div>
+          <span id="score"></span>
+        </div>
+        <section class="visual" aria-labelledby="prob-title">
+          <h3 id="prob-title">Вероятности классов</h3>
+          <div class="prob-label"><span>Сдал кровь <strong id="yes-label"></strong></span><span>Не сдавал <strong id="no-label"></strong></span></div>
+          <div class="track" aria-hidden="true"><div class="yes" id="yes-bar"></div><div class="no" id="no-bar"></div></div>
+          <p class="hint" id="probability-note"></p>
+        </section>
+        <section class="visual" aria-labelledby="profile-title">
+          <h3 id="profile-title">Введённые данные и медианы</h3>
+          <div class="profile" id="profile"></div>
+          <div class="legend"><span><i class="yes"></i>Введённое значение</span><span><i class="no"></i>Медиана исходной выборки</span></div>
+        </section>
+        <details class="path" id="path-detail">
+          <summary>Как модель рассчитала прогноз</summary>
+          <ol id="path"></ol>
+          <p>Модель стандартизует значения, умножает их на опубликованные коэффициенты и преобразует сумму в вероятность.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <details class="card about" id="about">
+    <summary>Источник модели, данные и ограничения</summary>
+    <p>Готовую модель RPDLomax обучили Reis, Nascimento, Ferreira и Louzada в исследовании 2024 года. Приложение использует их формулу и коэффициенты из § 6.2 и таблицы 10 статьи.</p>
+    <p id="split-info"></p>
+    <p>Опубликованная формула вычисляет вероятность класса «Сдал кровь». Для отображения класса интерфейс использует порог 50%. Примеры взяты из исходной выборки авторов. Для оценки на новых донорах нужна независимая выборка.</p>
+    <p>Учебный сценарий для одного исторического периода. Приложение не определяет пригодность донора к сдаче крови.</p>
+    <p><a href="https://doi.org/10.1371/journal.pone.0311246" target="_blank" rel="noopener noreferrer">Статья и параметры модели RPDLomax</a><br>
+    <a href="https://doi.org/10.24432/C5GS39" target="_blank" rel="noopener noreferrer">Набор Blood Transfusion Service Center, UCI</a></p>
+  </details>
+</main>
+<script id="trained-model" type="application/json">{"name":"RPDLomax","authors":"Letícia F. M. Reis, Diego C. Nascimento, Paulo H. Ferreira, Francisco Louzada","year":2024,"source":"https://doi.org/10.1371/journal.pone.0311246","source_section":"6.2, Table 10, posterior means and published point-estimate equations","features":["recency","frequency","history"],"intercept":-1.41,"coefficients":[-1.381,1.422,-0.889],"lambda":0.679,"profiles":[{"min":0,"max":74,"median":7.0,"mean":9.506684491978609,"sd":8.095395635299214},{"min":1,"max":50,"median":4.0,"mean":5.514705882352941,"sd":5.839307123090025},{"min":2,"max":98,"median":28.0,"mean":34.282085561497325,"sd":24.376714368614188}],"row_count":748,"positive_count":178,"threshold":0.5,"examples":[{"values":[2,50,98],"actual":1},{"values":[11,3,23],"actual":0}]}</script>
+<script>
+"use strict";
+const model = JSON.parse(document.getElementById("trained-model").textContent);
+const byId = (id) => document.getElementById(id);
+const fields = model.features.map(byId);
+const names = ["С последней донации", "Всего донаций", "С первой донации"];
+const units = ["мес.", "раз", "мес."];
+const labels = ["Не сдавал кровь", "Сдал кровь"];
+const numberFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
+const asPercent = (fraction) => numberFormat.format(fraction * 100) + " %";
+const exampleButtons = [...document.querySelectorAll("[data-example]")];
+let activeExample = null;
+
+function displayError(index, message) {
+  const error = byId(fields[index].id + "-error");
+  fields[index].setAttribute("aria-invalid", String(Boolean(message)));
+  error.textContent = message;
+  error.hidden = !message;
+}
+
+function hideResult() {
+  byId("prediction").hidden = true;
+  byId("empty").hidden = false;
+  byId("path-detail").open = false;
+}
+
+function clearFeedback() {
+  fields.forEach((_, index) => displayError(index, ""));
+  byId("form-error").hidden = true;
+  byId("example-note").hidden = true;
+  hideResult();
+}
+
+function setExample(index) {
+  activeExample = index;
+  exampleButtons.forEach((button, i) => {
+    button.setAttribute("aria-pressed", String(index === i));
+  });
+}
+
+function validate() {
+  const values = fields.map((field) => field.value.trim());
+  const errors = values.map((raw, index) => {
+    const { min, max } = model.profiles[index];
+    if (!raw) return "Заполните поле.";
+    if (!/^-?\d+$/.test(raw)) return "Введите целое число.";
+    if (!Number.isSafeInteger(Number(raw)) || Number(raw) < min || Number(raw) > max) {
+      return "Допустимый диапазон — от " + min + " до " + max + ".";
+    }
+    return "";
+  });
+  const [recency, frequency, history] = values.map(Number);
+  if (!errors[0] && !errors[2] && recency > history) {
+    errors[2] = "С первой донации не могло пройти меньше месяцев, чем с последней.";
+  }
+  if (errors.every((error) => !error) && frequency === 1 && recency !== history) {
+    errors[2] = "При одной донации сроки с первой и последней донации должны совпадать.";
+  }
+  errors.forEach((error, index) => displayError(index, error));
+  const firstError = errors.findIndex(Boolean);
+  byId("form-error").hidden = firstError === -1;
+  if (firstError !== -1) {
+    fields[firstError].focus();
+    return null;
+  }
+  return [recency, frequency, history];
+}
+
+function infer(values, model) {
+  const z = values.map((value, index) => {
+    const { mean, sd } = model.profiles[index];
+    return (value - mean) / sd;
+  });
+  const effects = z.map((value, index) => value * model.coefficients[index]);
+  const eta = model.intercept + effects.reduce((sum, effect) => sum + effect, 0);
+  const tail = eta <= 0 ? 1 - 1 / (2 * (1 - eta)) : 1 / (2 * (1 + eta));
+  return { probability: 1 - tail ** model.lambda, z, effects, eta };
+}
+
+function createNode(tag, className, content) {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+
+function renderProfile(values) {
+  const rows = model.profiles.map(({ min, max, median }, index) => {
+    const value = values[index];
+    const position = (data) => ((data - min) / (max - min)) * 100 + "%";
+    const scale = createNode("div", "scale");
+    scale.setAttribute("aria-hidden", "true");
+    scale.title = "Диапазон исходной выборки: " + min + "–" + max + ". Медиана: " + median;
+    const reference = createNode("span", "median");
+    reference.style.left = position(median);
+    const marker = createNode("span", "user-value");
+    marker.style.left = position(value);
+    scale.append(reference, marker);
+    const row = createNode("div", "profile-row");
+    row.setAttribute("role", "img");
+    row.setAttribute("aria-label", names[index] + ": " + value + " " + units[index] +
+      ", медиана " + median + ", диапазон исходной выборки от " + min + " до " + max);
+    row.append(
+      createNode("span", "profile-name", names[index]),
+      scale,
+      createNode("span", "profile-value", value + " " + units[index])
+    );
+    return row;
+  });
+  byId("profile").replaceChildren(...rows);
+}
+
+function renderPrediction(values, result) {
+  const { probability, z, effects, eta } = result;
+  const predicted = Number(probability > model.threshold);
+  byId("predicted").textContent = labels[predicted];
+  byId("score").textContent = asPercent(predicted ? probability : 1 - probability);
+  byId("yes-label").textContent = asPercent(probability);
+  byId("no-label").textContent = asPercent(1 - probability);
+  byId("yes-bar").style.width = (probability * 100) + "%";
+  byId("no-bar").style.width = ((1 - probability) * 100) + "%";
+  byId("probability-note").textContent = "Оценка готовой модели RPDLomax. Порог для отображения класса — 50%.";
+  renderProfile(values);
+  const contributions = z.map((value, feature) => {
+    const coefficient = model.coefficients[feature];
+    return createNode("li", "", names[feature] + ": " + numberFormat.format(value) +
+      " × " + coefficient.toLocaleString("ru-RU") + " ≈ " + numberFormat.format(effects[feature]));
+  });
+  contributions.push(createNode("li", "", "Сумма вкладов и свободного члена (−1,410) даёт η ≈ " +
+    numberFormat.format(eta) + "."));
+  byId("path").replaceChildren(...contributions);
+  byId("prediction").hidden = false;
+  byId("empty").hidden = true;
+  if (activeExample !== null) {
+    byId("example-note").textContent = "Факт в исходном наборе: " + labels[model.examples[activeExample].actual].toLowerCase() + ".";
+    byId("example-note").hidden = false;
+  }
+}
+
+fields.forEach((field, index) => {
+  const { min, max } = model.profiles[index];
+  byId(field.id + "-hint").textContent = "Целое число от " + min + " до " + max + ".";
+  field.addEventListener("input", () => {
+    setExample(null);
+    clearFeedback();
+  });
+});
+
+exampleButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    model.examples[index].values.forEach((value, i) => { fields[i].value = value; });
+    setExample(index);
+    clearFeedback();
+  });
+});
+
+byId("reset").addEventListener("click", () => {
+  byId("predict-form").reset();
+  setExample(null);
+  clearFeedback();
+  fields[0].focus();
+});
+
+byId("predict-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const values = validate();
+  if (values) renderPrediction(values, infer(values, model));
+  else hideResult();
+});
+
+byId("split-info").textContent = "В исходном наборе UCI " + model.row_count +
+  " записей. К классу «Сдал кровь» относятся " + model.positive_count +
+  ". Для стандартизации используются средние и выборочные стандартные отклонения трёх столбцов.";
+document.querySelector(".nav a").addEventListener("click", () => { byId("about").open = true; });
+</script>
+</body>
+</html>
